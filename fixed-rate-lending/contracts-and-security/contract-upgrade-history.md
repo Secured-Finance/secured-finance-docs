@@ -2,6 +2,16 @@
 
 Dates and execution times are UTC. Upgrade transactions record deployment; configuration observations below record only the state checked at the stated date or block.
 
+## 21–22 December 2026 — Lending valuation update
+
+[PR #472](https://github.com/Secured-Finance/contracts/pull/472) introduced a rate-limited reference price for position valuation and updated how rolled positions are offset against the nearest maturity. The latest trade price may differ from the price used for collateral and liquidation checks. No wallet migration is required.
+
+### Execution transactions (UTC)
+
+* Ethereum Mainnet — [Upgrade, 21 Dec 07:15:47](https://etherscan.io/tx/0x2a427c3f0c71299109c64aa599848d91e19627ffcdc26916e965e05abc720606) · [Migration, 22 Dec 02:25:59](https://etherscan.io/tx/0xd1363b93fbb728ab57b8a98e3d5669368ca94a9246343d998dcec0a2c2445640)
+* Arbitrum One — [Upgrade, 21 Dec 07:15:52](https://arbiscan.io/tx/0xada9db29f3c179c5e7d600656c2d0ac551b284753d861d3057b001e9aec3e36e) · [Migration, 22 Dec 02:26:59](https://arbiscan.io/tx/0x0d455c54799166d4dae31eaf07e8522f38af50eb7081eb644212b048ab4bd1a8)
+* Filecoin — [Upgrade, 21 Dec 07:18:00](https://filfox.info/en/tx/0x564cbb48ac27d27b2e55fb273a97fef2ce681acd26fbe4f97e95bd4d3d80ff8e) · [Migration, 22 Dec 02:30:00](https://filfox.info/en/tx/0x281815866330a16f7bfa453317e3ba4c276ed08a65e05f49a95e3ac5d3a812cb)
+
 ## 24–26 November 2026 — Security update: ZC token withdrawal limits
 
 The Fixed-Rate Lending contracts were upgraded on Ethereum Mainnet, Arbitrum One and Filecoin.
