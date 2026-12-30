@@ -2,6 +2,24 @@
 
 Dates and execution times are UTC. Upgrade transactions record deployment; configuration observations below record only the state checked at the stated date or block.
 
+## 29 December 2026 — Lending valuation and withdrawal checks
+
+When the six-hour VWAP is unavailable, auto-roll pricing now uses reference data from before maturity rather than later trades. Emergency settlement uses a consistent valuation reference for each maturity, falling back to the market price if no reference exists.
+
+Accounts with no debt or open borrow orders in any currency can withdraw available deposits without a fresh oracle price. Funds committed to lending remain unavailable. Accounts with borrowing exposure still require fresh prices.
+
+### Execution transactions
+
+* [Ethereum Mainnet — 05:04:23 UTC](https://etherscan.io/tx/0x924c6e7d360d8876ba8d619bae9e413b9464f949556e86c90e34d357fadc4a14)
+* [Arbitrum One — 05:07:56 UTC](https://arbiscan.io/tx/0x09088ba09186cddb089e50f3f3822fb0f8eec4a46e77a2766d47eee0b97171c7)
+* [Filecoin — 05:05:00 UTC](https://filecoin.blockscout.com/tx/0x3bebc4533a0cded6f9cb19f82de0775791e7318b90b5d7a6dadf8eab757270a3)
+
+## 28 December 2026 — Filecoin collateral configuration
+
+wpFIL is no longer accepted as collateral in Fixed-Rate Lending on Filecoin. This change does not affect the USDFC stablecoin protocol.
+
+[Filecoin — 03:43:00 UTC](https://filecoin.blockscout.com/tx/0xde60b253f799cb633a632fe273daa91dc84210e2b561d1692b2e02faf6500f52)
+
 ## 21–22 December 2026 — Lending valuation update
 
 [PR #472](https://github.com/Secured-Finance/contracts/pull/472) introduced a rate-limited reference price for position valuation and updated how rolled positions are offset against the nearest maturity. The latest trade price may differ from the price used for collateral and liquidation checks. No wallet migration is required.
