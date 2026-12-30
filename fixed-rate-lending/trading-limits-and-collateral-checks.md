@@ -6,6 +6,8 @@ description: Find the price, execution and collateral checks for your next actio
 
 Use this page to find the check that applies to your action. Order placement, execution and collateral valuation use different rules.
 
+Market orders and position unwinds require an execution reference price. If none is available, the order book rejects both actions. Trades in the current block cannot establish that reference until the next block.
+
 ## Using the app
 
 | Action                             | Check and next step                                                                                                                                                                          |

@@ -8,12 +8,12 @@ description: >-
 
 The auto-roll price determines the rate at which matured positions roll into the nearest 3-month market. It is calculated by a **waterfall** designed to produce a fair, manipulation-resistant price whatever the liquidity conditions:
 
-| Condition                                 | Price source                                                                            |
-| ----------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Normal liquidity**                      | Volume-weighted average price (VWAP) of trades in the **6-hour window** before maturity |
-| **No trades in the window**               | Current **Mark Price**, adjusted for duration                                           |
-| **No trades for 3 months**                | The **previous roll price**                                                             |
-| **First roll of a new market, no trades** | The market's **opening price**, adjusted for duration                                   |
+| Condition                            | Price source                                                                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Six-hour VWAP available**          | Use the volume-weighted average price over the six hours before maturity, subject to a band around the adjusted reference price when available.                          |
+| **No VWAP; previous roll available** | Use the destination market’s last eligible reference before maturity, adjusted to the scheduled roll time. Limit it to the band around the adjusted previous roll price. |
+| **No VWAP or eligible reference**    | Use the previous roll price adjusted for the current term, if available.                                                                                                 |
+| **First roll without VWAP**          | Use the adjusted pre-maturity reference, or the initial price in the auto-roll log if no reference is available.                                                         |
 
 ## Example (normal conditions)
 
@@ -29,13 +29,13 @@ $$
 \text{VWAP} = \frac{10{,}000 \times 99.20 + 25{,}000 \times 99.15 + 15{,}000 \times 99.25}{50{,}000} = 99.19
 $$
 
-Positions roll at 99.19 (before the roll fee — see [Fees](fees.md)).
+If the price falls within the reference band, positions roll at 99.19 before fees.
 
 ## Manipulation resistance
 
 * The **6-hour window** makes it expensive to hold prices at an artificial level long enough to matter.
 * **Volume weighting** means influencing the price requires real size, at real risk.
-* The fallbacks (Mark Price, previous roll) are themselves protected by the [minimum volume threshold](liquidation/mark-to-market.md) and the [Circuit Breaker](../advanced-topics/circuit-breaker.md).
+* If the roll is delayed, trades after maturity cannot set the fallback price. The reference band extends 100 unit-price points (1.00 on the displayed price scale) on either side of its center.
 
 ## Related
 

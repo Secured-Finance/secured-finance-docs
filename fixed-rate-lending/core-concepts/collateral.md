@@ -12,7 +12,7 @@ Borrowing on the Fixed-Rate Lending Protocol requires **over-collateralization**
 | ------------------ | ----------------------------- | ---------------------------- |
 | **Ethereum**       | WBTC, ETH, USDC, axlFIL, JPYC | WBTC, ETH, USDC, JPYC, uMINT |
 | **Arbitrum**       | WBTC, ETH, USDC               | WBTC, ETH, USDC              |
-| **Filecoin (FVM)** | FIL, USDFC                    | FIL, iFIL, wpFIL, USDFC      |
+| **Filecoin (FVM)** | FIL, USDFC                    | FIL, iFIL, USDFC             |
 
 {% hint style="info" %}
 Select your network in the app to see available markets and accepted collateral.
@@ -27,7 +27,7 @@ For reference haircuts and liquidation thresholds, see [Protocol Parameters](../
 ## Asset notes
 
 * **USDFC** — Secured Finance's own FIL-backed stablecoin, minted via CDP on FVM. [Learn more](../../usdfc-stablecoin/overview.md).
-* **iFIL / wpFIL (liquid staking tokens)** — represent staked FIL that keeps earning staking rewards _while_ serving as collateral. For example, stake FIL on [GLIF](https://glif.io/) to receive iFIL, then deposit the iFIL as collateral — a dual-yield position. Both are accepted on Filecoin.
+* **iFIL (liquid staking token)** — Stake FIL on [GLIF](https://glif.io/) to receive iFIL. You can use iFIL as collateral while earning staking rewards. Since 28 December 2026, Fixed-Rate Lending on Filecoin no longer accepts wpFIL as collateral.
 * **axlFIL** — Axelar-bridged FIL on Ethereum.
 * **JPYC** — JPY-pegged stablecoin; fixed-rate JPY lending markets are live on **Ethereum**.
 * **RWA collateral** — tokenized money-market fund collateral (uMINT, via DigiFT), accepted as collateral on **Ethereum**.
@@ -43,6 +43,8 @@ For reference haircuts and liquidation thresholds, see [Protocol Parameters](../
 ## Price sources and verification
 
 Collateral and debt are valued using price feeds selected for each asset and network. This applies on Ethereum, Arbitrum and Filecoin. Some assets combine several feeds or use a fixed value instead of a market price.
+
+A price feed does not imply collateral eligibility. For withdrawals, fresh prices are required if you have debt or open borrow orders in any currency. Otherwise, you can withdraw your available deposits even if a feed is stale. Funds committed to lending are excluded.
 
 For example, borrowing USDC against ETH on Ethereum or Arbitrum depends on both assets' prices. ZC bond positions also use [Mark to Market](liquidation/mark-to-market.md) pricing.
 

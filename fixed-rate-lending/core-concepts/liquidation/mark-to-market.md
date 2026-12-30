@@ -4,7 +4,7 @@ description: How ZC bond positions are valued for P&L and LTV
 
 # ⚖️ Mark to Market
 
-Positions are valued at current market prices — not book value — for both P\&L display and [liquidation](./) LTV calculations. The reference price is called the **Mark Price**.
+The **Mark Price** reflects trading in a ZC bond market. For collateral and [liquidation](https://docs.secured.finance/fixed-rate-lending/core-concepts/liquidation) checks, the protocol limits how quickly the valuation reference can change. The price used to calculate LTV can therefore differ from the latest trade price. Trades in the current block do not affect that block’s valuation.
 
 ## How Mark Price is computed
 
@@ -40,6 +40,6 @@ This guarantees a valid valuation exists in every market at all times.
 
 ## Related
 
-* [Liquidation](./) — where Mark Price is consumed
+* [Liquidation](https://docs.secured.finance/fixed-rate-lending/core-concepts/liquidation) — how the valuation reference affects LTV
 * [Auto-Roll Price Discovery](../auto-roll-price-discovery.md) — a related but distinct pricing process
 * [Circuit Breaker](../../advanced-topics/circuit-breaker.md) — bounds the trades that feed the VWAP

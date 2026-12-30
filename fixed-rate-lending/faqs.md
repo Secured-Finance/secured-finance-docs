@@ -86,7 +86,7 @@ Collateral replaces credit checks. A borrower's position is liquidated while its
 
 <summary>Which assets can be collateral?</summary>
 
-It varies by network: WBTC, ETH, USDC, JPYC and uMINT (RWA) on Ethereum; WBTC, ETH and USDC on Arbitrum; FIL, iFIL, wpFIL and USDFC on Filecoin. The maintained list is in [Collateral](core-concepts/collateral.md#supported-assets-by-network); haircuts and thresholds are in [Protocol Parameters](protocol-parameters.md).
+It varies by network: WBTC, ETH, USDC, JPYC and uMINT (RWA) on Ethereum; WBTC, ETH and USDC on Arbitrum; FIL, iFIL and USDFC on Filecoin. See [Collateral](https://docs.secured.finance/fixed-rate-lending/core-concepts/collateral) for the current list and [Protocol Parameters](https://docs.secured.finance/fixed-rate-lending/protocol-parameters) for haircuts and thresholds.
 
 </details>
 

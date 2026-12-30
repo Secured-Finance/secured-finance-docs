@@ -9,7 +9,7 @@ Emergency Global Settlement is the protocol's last-resort safeguard for catastro
 ## The process
 
 1. **Halt** — all markets and the Token Vault stop. Price feeds are snapshotted for reference.
-2. **Redemption** — each user's total assets and positions are valued (in present value, using the snapshotted prices) and replaced with a **proportional basket of the collateral tokens held in the Token Vault**. This applies to everyone, including users with deposits but no positions.
+2. **Redemption** — After the termination timestamp, the protocol values assets using the price feed snapshots. Lending and borrowing positions in the same maturity use the same rate-limited valuation reference, or the market price if no reference is set. Each user receives a proportional share of the Token Vault’s collateral basket, including users with deposits only.
 3. **Withdrawal** — users withdraw their replaced tokens. There is no deadline on redemption.
 
 ### Example
