@@ -1,5 +1,11 @@
 # ⛑️ Contract Upgrade History
 
+## 2 November 2026 — Filecoin redemption update
+
+The TroveManager upgrade cleared the bootstrap waiting period that temporarily blocked USDFC redemptions after the October upgrade. [PR #62](https://github.com/Secured-Finance/stablecoin-contracts/pull/62) made this period configurable.
+
+[Filecoin — 14:02:00 UTC](https://filecoin.blockscout.com/tx/0x481c2ef99ce8b7f6cfaea6fd34ce8daba7c193879406c7a3d662140a4d59c278)
+
 ## 30 October 2026 — Filecoin contract update
 
 USDFC contracts were upgraded on Filecoin to improve accounting precision, oracle safeguards and signature validation.
@@ -29,4 +35,4 @@ Both transactions were successfully executed through the Safe multisig wallet on
 
 [View transaction 2](https://filecoin.blockscout.com/tx/0x498cee683867d99cbc9e19d44dadee5a038565e25a8b45ca89af141827dcb513)
 
-Last updated: 30 October 2026 (UTC).
+Last updated: 30 December 2026 (UTC).
